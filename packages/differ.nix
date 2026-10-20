@@ -29,5 +29,7 @@ pkgs.writeShellScriptBin "differ" ''
       ${show-copied}
     fi
 
-    ${delta} actual expected "$@" && echo $'\n== \e[3;37mExact match!\e[0m =='
+    echo 'Running:'
+    printf -- $'\e[1;34m-\e[0m %q' ${delta} "$@" actual expected
+    ${delta} "$@" actual expected && echo $'\n== \e[3;37mExact match!\e[0m =='
 ''
