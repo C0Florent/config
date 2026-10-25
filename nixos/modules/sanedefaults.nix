@@ -33,7 +33,9 @@ in
       microfetch
 
       stdmanpages
-      linux-manual
+      (linux-manual.overrideAttrs {
+        env.srctree = "."; # https://github.com/NixOS/nixpkgs/issues/577968
+      })
       man-pages
       vlc
     ];

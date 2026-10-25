@@ -52,7 +52,7 @@ rec {
 
     discord
     teams-for-linux # Unofficial electron wrapper for the Teams web app
-    (mgba.override { lua = pkgs.lua5_4_compat; }) # Override needed for scripts
+    (mgba.override { lua5_2_compat = pkgs.lua5_4_compat; }) # Override needed for scripts
 
     obs-studio
 
