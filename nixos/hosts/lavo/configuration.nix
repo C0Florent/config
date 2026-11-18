@@ -9,7 +9,6 @@
     ../../nerdfonts.nix
     ../../nodebounce.nix
 
-    ./steam.nix
     ./vm.nix
   ];
 
@@ -47,7 +46,7 @@
     };
   };
 
-  # turn off plasma (which is enabled by sanedefaults), lahp is full-on hyprland
+  # turn off plasma (which is enabled by sanedefaults), lavo is full-on hyprland
   services.desktopManager.plasma6.enable = false;
 
   services.xserver.xkb = {
@@ -60,16 +59,15 @@
   users.users.fcharpentier = {
     isNormalUser = true;
     description = "Florent Charpentier";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [ "networkmanager" "wheel" ];
   };
 
   # Many other packages are already included by sanedefaults
   environment.systemPackages = with pkgs; [
     ghc
-    valgrind
   ];
 
   virtualisation.docker.enable = true;
 
-  system.stateVersion = "24.05";
+  system.stateVersion = "26.05";
 }
