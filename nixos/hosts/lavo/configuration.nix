@@ -8,6 +8,7 @@
     ../../registry.nix
     ../../nerdfonts.nix
     ../../nodebounce.nix
+    ../../g502.nix
 
     ./vm.nix
   ];
@@ -67,7 +68,6 @@
     ghc
   ];
 
-  virtualisation.docker.enable = true;
 
   system.stateVersion = "26.05";
 }
